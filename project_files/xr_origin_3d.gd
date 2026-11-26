@@ -81,7 +81,7 @@ func _handle_movement_and_gravity(delta: float) -> void:
 		right.y = 0.0
 		right = right.normalized()
 
-		var dir := fwd * (-v.y) + right * (v.x)
+		var dir := fwd * (v.y) + right * (v.x)
 		if dir.length() > 0.0:
 			horizontal_vel = dir.normalized() * move_speed
 

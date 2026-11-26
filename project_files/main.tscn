@@ -1,17 +1,71 @@
 [gd_scene format=3 uid="uid://b72324itej2iv"]
 
 [ext_resource type="Script" uid="uid://o3c8llbxp62r" path="res://main.tscn.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://d13kw1lvmmedw" path="res://xr_origin_3d.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cbxdxcxq884ol" path="res://left.glb" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://8q6hp4b0l8s4" path="res://teleport.gd" id="4_7mycd"]
+[ext_resource type="PackedScene" uid="uid://c0ogyvwicxntr" path="res://right.glb" id="4_lquwl"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_edqvp"]
-size = Vector3(0.1, 0.1, 0.1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_color = Color(0.018029295, 0.26691598, 0, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_4p2t6"]
-size = Vector3(0.1, 0.1, 0.1)
+[sub_resource type="CylinderMesh" id="CylinderMesh_pfmfw"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+albedo_color = Color(0.25733522, 0.00039657333, 0.37017077, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kfcxs"]
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1wq48"]
+size = Vector3(20, 0.1, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+albedo_color = Color(0.93465984, 0.3891471, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1wq48"]
+material = SubResource("StandardMaterial3D_7mycd")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pfmfw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vw27"]
+albedo_color = Color(0.7882353, 0, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1wq48"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 3.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1wq48"]
+height = 3.0
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oeucq"]
+albedo_color = Color(0.6083213, 0.014928559, 1.4439226e-07, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pfmfw"]
+size = Vector3(2, 0.4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tu0kl"]
+size = Vector3(2, 0.4, 1)
+
+[sub_resource type="Sky" id="Sky_pfmfw"]
+
+[sub_resource type="Environment" id="Environment_1wq48"]
+background_mode = 1
+background_color = Color(0.66459125, 0.7758542, 1, 1)
+sky = SubResource("Sky_pfmfw")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
 
 [node name="Node3D" type="Node3D" unique_id=1629125958]
 script = ExtResource("1_ig7tw")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1787982232]
+script = ExtResource("2_0xm2m")
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=2031431767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0020272136, 0.040066183, -0.023803711)
@@ -19,16 +73,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0020272136, 0.040066183, -
 [node name="LeftController" type="XRController3D" parent="XROrigin3D" unique_id=1242702724]
 tracker = &"left_hand"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftController" unique_id=812018948]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0020272136, 0.040066183, -0.023834229)
-mesh = SubResource("BoxMesh_edqvp")
+[node name="left" parent="XROrigin3D/LeftController" unique_id=26628529 instance=ExtResource("3_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.037, 0.008, -0.056)
 
 [node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=2112719073]
 tracker = &"right_hand"
+script = ExtResource("4_7mycd")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightController" unique_id=235245151]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0020272136, 0.040066183, -0.023834229)
-mesh = SubResource("BoxMesh_4p2t6")
+[node name="right" parent="XROrigin3D/RightController" unique_id=407940490 instance=ExtResource("4_lquwl")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.039, 0.009, -0.056)
+
+[node name="TeleportRay" type="RayCast3D" parent="XROrigin3D/RightController" unique_id=217096344]
+target_position = Vector3(0, 0, -10)
+
+[node name="TeleportMarker" type="MeshInstance3D" parent="XROrigin3D/RightController" unique_id=1533435536]
+visible = false
+material_override = SubResource("StandardMaterial3D_lquwl")
+mesh = SubResource("CylinderMesh_pfmfw")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=701712023]
 
@@ -36,3 +97,59 @@ mesh = SubResource("BoxMesh_4p2t6")
 offset_right = 8.0
 offset_bottom = 8.0
 text = "Enter VR"
+
+[node name="Level" type="Node3D" parent="." unique_id=710456106]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level" unique_id=1199443640]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/StaticBody3D" unique_id=1083503564]
+material_override = SubResource("StandardMaterial3D_272bh")
+mesh = SubResource("PlaneMesh_kfcxs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/StaticBody3D" unique_id=913360726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("BoxShape3D_1wq48")
+
+[node name="Klocek" type="StaticBody3D" parent="Level" unique_id=829191924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Klocek" unique_id=611356989]
+mesh = SubResource("BoxMesh_1wq48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Klocek" unique_id=1092984629]
+shape = SubResource("BoxShape3D_pfmfw")
+
+[node name="Klocek2" type="StaticBody3D" parent="Level" unique_id=1190457712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Klocek2" unique_id=1943147657]
+material_override = SubResource("StandardMaterial3D_5vw27")
+mesh = SubResource("BoxMesh_1wq48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Klocek2" unique_id=2143825011]
+shape = SubResource("BoxShape3D_pfmfw")
+
+[node name="Kolumna-StaticBody3D2" type="StaticBody3D" parent="Level" unique_id=2146664004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, -4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Kolumna-StaticBody3D2" unique_id=1440610686]
+mesh = SubResource("CylinderMesh_1wq48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Kolumna-StaticBody3D2" unique_id=1511114699]
+shape = SubResource("CylinderShape3D_1wq48")
+
+[node name="Mur-StaticBody3D2" type="StaticBody3D" parent="Level" unique_id=618167662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Mur-StaticBody3D2" unique_id=845933487]
+material_override = SubResource("StandardMaterial3D_oeucq")
+mesh = SubResource("BoxMesh_pfmfw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Mur-StaticBody3D2" unique_id=33988234]
+shape = SubResource("BoxShape3D_tu0kl")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1739797687]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=898397568]
+environment = SubResource("Environment_1wq48")
